@@ -20,10 +20,10 @@ export async function connectDB() {
 
 
 
-// const db = client.db("war-game")
+const db = client.db("war-game")
 
 
-// export default db
+export default db
 
 
 
