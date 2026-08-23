@@ -3,6 +3,8 @@ import warDb from "../DB/mongo_connect.js";
 import { initTerritories } from "../SERVICE/map_service.js";
 
 
+
+
 const collection = warDb.collection('map')
 
 export async function readMap() {
@@ -18,7 +20,7 @@ export async function readMap() {
 
 
 
-export async function getMap() {
+async function getMap() {
     
     const currentmap = await initTerritories()
     let map = await collection.find().toArray()
@@ -30,11 +32,10 @@ export async function getMap() {
     
 }
 
-// const map  = await getMap();
-
-// console.log(map);
 
 
+export default{
+    getMap
+}
 
 
-// console.log(await readMap());

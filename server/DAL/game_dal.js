@@ -1,5 +1,5 @@
+import { ObjectId } from "mongodb";
 import warDb from "../DB/mongo_connect.js";
-import { getMap } from "./map_dal.js";
 
 const collection = warDb.collection('games')
 
@@ -13,7 +13,16 @@ async function insertNewGame(game){
 }
 
 
+async function getCurrentGame(gameId) {
+
+    const res = await collection.findOne({_id:new ObjectId(gameId)})
+    return res
+    
+}
+
+
 export default {
-    insertNewGame
+    insertNewGame,
+    getCurrentGame
 }
 // console.log(await insertNewGame({name:"one"}));
