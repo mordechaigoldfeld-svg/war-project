@@ -1,5 +1,5 @@
 import express from "express"
-import { initGameControler,currentGameControler} from "../CONTROLER/game_cntrl.js"
+import { initGameControler,currentGameControler,reinforceControler} from "../CONTROLER/game_cntrl.js"
 import { bodyExists,notEmptyPlayer } from "../MIDLLEWEAR/bodyValidation.js"
 
 
@@ -10,6 +10,9 @@ router.post("/",bodyExists,notEmptyPlayer,initGameControler)
 
 
 router.get("/:id",currentGameControler)
+
+
+router.post("/:id/reinforce",bodyExists,reinforceControler)
 
 
 

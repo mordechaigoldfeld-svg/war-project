@@ -21,8 +21,33 @@ async function getCurrentGame(gameId) {
 }
 
 
+
+
+
+
+async function updatefields(fields) {
+
+    const {id,...updatefields}  = fields
+    const res = collection.findOneAndUpdate(
+        {_id:new ObjectId(id)},
+        {$set:updatefields},
+        {returnDocument:"after"})
+    return fields
+
+   
+    
+}
+
+
+
+
+
+ 
+
+
+
 export default {
     insertNewGame,
-    getCurrentGame
+    getCurrentGame,
+    updatefields
 }
-// console.log(await insertNewGame({name:"one"}));

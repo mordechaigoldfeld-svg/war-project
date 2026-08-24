@@ -1,11 +1,9 @@
 import {test,describe,mock}from "node:test"
 import assert from "node:assert"
 import game_dal from "../DAL/game_dal.js"
-import {initGame} from "../SERVICE/game_service.js"
+import {initGame,currentGame} from "../SERVICE/game_service.js"
 import map_dal from "../DAL/map_dal.js"
 
-
-describe("init game function",async()=>{
 
     const fakeData = {
   "_id": {
@@ -624,7 +622,11 @@ describe("init game function",async()=>{
     owner: 'player'
   }
 ]
-    mock.method(
+   
+
+describe("init game function",async()=>{
+
+ mock.method(
         game_dal,
         "insertNewGame",
         ()=>{return fakeData}
@@ -639,4 +641,30 @@ describe("init game function",async()=>{
         const newGame = await initGame("test")
         assert.deepStrictEqual(newGame,fakeData)
     })
+  
+
+    
+
 })
+
+
+
+
+describe("get current round",()=>{
+
+    test("return the current round",async()=>{
+
+      mock.method(
+        game_dal,
+        "getCurrentGame",
+        ()=>{return fakeData}
+      )
+
+      const current = await currentGame()
+      assert.deepStrictEqual(current,fakeData)
+
+    })
+
+})
+
+ 

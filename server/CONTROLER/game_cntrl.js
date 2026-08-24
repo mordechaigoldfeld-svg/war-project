@@ -1,4 +1,4 @@
-import { initGame,currentGame } from "../SERVICE/game_service.js";
+import { initGame,currentGame,reinforce } from "../SERVICE/game_service.js";
 
 
 
@@ -15,8 +15,8 @@ export async function initGameControler(req,res) {
         const game = await initGame(playerName)
         res.status(201).json(game)
     } catch (error) {
-         if(err.status){
-        return res.status(err.status).json(err.message)
+         if(error.status){
+        return res.status(error.status).json({"error":error.message})
         }
         res.status(500).json("server error")
     }
@@ -37,7 +37,29 @@ export async function currentGameControler(req,res) {
 
     } catch (error) {
          if(error.status){
-        return res.status(error.status).json(error.message)
+        return res.status(error.status).json({"error":error.message})
+        }
+        res.status(500).json("server error")
+    }
+    
+}
+
+export async function reinforceControler(req,res) {
+
+
+    try {
+
+        const id = req.params
+
+        const {territoryId} = req.body
+
+        const game = await reinforce(id,territoryId)
+        
+        res.status(200).json(game)
+        
+    } catch (error) {
+        if(error.status){
+        return res.status(error.status).json({"error":error.message})
         }
         res.status(500).json("server error")
     }
