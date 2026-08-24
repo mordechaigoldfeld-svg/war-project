@@ -3,6 +3,7 @@ import game_dal from "../DAL/game_dal.js";
 import  map_dal from "../DAL/map_dal.js";
 import { createError } from "../UTILS/validator.js";
 import { attackHandller } from "../UTILS/game_logic.js";
+import { type } from "node:os";
 
 
 
@@ -153,7 +154,14 @@ function isHeadquarters(territorie){
     return false
 }
 
+function isNotSameTerritory(from,to){
 
+    if(from.id === to.id){
+
+        throw createError(400,"cannot movo to the samr territory")
+    }
+    return true
+}
 
 
 export async function skipTrue(gameId) {
@@ -256,3 +264,91 @@ export async function attack(gameId,fromId,toId,soldiers) {
 
 
 
+// השחקן רשאי להעביר כוחות פעם אחת או לדלג.
+
+// העברה חוקית רק כאשר:
+
+// המקור והיעד שייכים לשחקן.
+// המקור והיעד שונים.
+// נשלח מספר שלם של חיילים.
+// נשלח לפחות חייל אחד.
+// נשאר לפחות חייל אחד במקור.
+// היעד נמצא ב־neighbors של המקור.
+
+// fromId ו־toId חייבים לזהות שתי טריטוריות שכנות ושונות בבעלות השחקן.
+// soldiers חייב להיות מספר שלם וחיובי, ולאחר ההעברה חייב להישאר לפחות חייל אחד במקור.
+// המשחק חייב להיות פעיל ובשלב move.
+// לאחר ההעברה השרת מפעיל תור מחשב מלא: חיזוק, תקיפה אפשרית והעברה אפשרית.
+// אם המשחק לא הסתיים, השרת מגדיל את מספר הסיבוב ומחזיר את השלב ל־reinforce.
+// תגובה תקינה: 200 OK במבנה תשובת הפעולה. playerEvent מתאר את העברת השחקן ו־computerEvents מכיל את הפעולות שביצע המחשב לפי סדר ביצוען.
+
+
+
+export async function move(gameId,fromId,toId,soldiers) {
+      
+    const current = await currentGame(gameId)
+
+    const isPhase = isInPhase(current,"move")
+
+    const from = current.territories.find((t)=>{return t.id === fromId})
+    
+    const isPlayerTerritory = isOwnerTerritory(from,"player")
+
+    const to = current.territories.find((t)=>{return t.id === toId})
+
+    const istoPlayerTerritory  = isOwnerTerritory(to,"player")
+
+    const isSameTerritory = isNotSameTerritory(from,to)
+
+    const validSoldiers = isValidSoldiers(soldiers,from)
+
+    const isInNeighborsList =  isInNeighbors(from,to)
+
+    current.phase = "reinforce"
+
+    current.round +=1
+
+    await game_dal.updatefields(current)
+    
+    
+    const updatedGame ={
+
+        game:current,
+        playerEvent:{type:"move",fromId,toId,soldiers},
+        computerEvents: []
+    }
+    
+    return updatedGame
+}
+
+
+// טרת ה־endpoint היא לאפשר לשחקן לוותר על העברת כוחות ולסיים את תורו.
+
+
+
+
+
+export async function endTurn(gameId) {
+
+    const current = await currentGame(gameId)
+
+    const isPhase = isInPhase(current,"move")
+
+    current.phase = "reinforce"
+
+    current.round +=1
+
+    await game_dal.updatefields(current)
+    
+    
+    const updatedGame ={
+
+        game:current,
+        playerEvent:null,
+        computerEvents: []
+    }
+    
+    return updatedGame
+
+    
+}
