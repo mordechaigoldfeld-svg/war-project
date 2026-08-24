@@ -415,7 +415,8 @@ export function minDistance(playerterritories,distanceFrom){
 
     
     const distance= Math.min(...playerterritories.map((t)=>{ return t[distanceFrom] }))
-    return distance
+
+        return distance
     
     
 }
@@ -431,6 +432,7 @@ export function minSoldiers(playerterritories){
     
 }
 
+// console.log(minDistance(player,"distanceFromComputerHQ"));
 // console.log(minSoldiers(test));
 
 
@@ -499,7 +501,6 @@ export function computerTurn(playerterritories,computerTerritories){
 
 
 
-// console.log(minDistance(test,"distanceFromComputerHQ"));
 
 
 

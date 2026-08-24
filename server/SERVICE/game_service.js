@@ -215,7 +215,6 @@ export async function attack(gameId,fromId,toId,soldiers) {
 
     const {warWinner, survivors} = attackHandller(soldiers,comptTerritory.soldiers)
 
-    // let phase = current.phase
     let winner = "computer"
 
     if(warWinner && headquarters){
@@ -258,29 +257,11 @@ export async function attack(gameId,fromId,toId,soldiers) {
 }
 
 
-// console.log(await attack("6a8af90d80a48d5ae9a91f65",12,9,2));
 
 
 
 
 
-// השחקן רשאי להעביר כוחות פעם אחת או לדלג.
-
-// העברה חוקית רק כאשר:
-
-// המקור והיעד שייכים לשחקן.
-// המקור והיעד שונים.
-// נשלח מספר שלם של חיילים.
-// נשלח לפחות חייל אחד.
-// נשאר לפחות חייל אחד במקור.
-// היעד נמצא ב־neighbors של המקור.
-
-// fromId ו־toId חייבים לזהות שתי טריטוריות שכנות ושונות בבעלות השחקן.
-// soldiers חייב להיות מספר שלם וחיובי, ולאחר ההעברה חייב להישאר לפחות חייל אחד במקור.
-// המשחק חייב להיות פעיל ובשלב move.
-// לאחר ההעברה השרת מפעיל תור מחשב מלא: חיזוק, תקיפה אפשרית והעברה אפשרית.
-// אם המשחק לא הסתיים, השרת מגדיל את מספר הסיבוב ומחזיר את השלב ל־reinforce.
-// תגובה תקינה: 200 OK במבנה תשובת הפעולה. playerEvent מתאר את העברת השחקן ו־computerEvents מכיל את הפעולות שביצע המחשב לפי סדר ביצוען.
 
 
 
@@ -322,7 +303,7 @@ export async function move(gameId,fromId,toId,soldiers) {
 }
 
 
-// טרת ה־endpoint היא לאפשר לשחקן לוותר על העברת כוחות ולסיים את תורו.
+
 
 
 
@@ -359,8 +340,15 @@ export async function computerROund(gameId) {
 
     const current = await currentGame(gameId)
 
-    const playerterritorie = current.territories.find((t)=>{return t.owner === "player"})
+    const playerterritories = current.territories.find((t)=>{return t.owner === "player"})
 
-    const comptTerritory = current.territories.find((t)=>{return t.owner === "computer"})
+    const comptTerritorys = current.territories.find((t)=>{return t.owner === "computer"})
+
+    const round = computerTurn(playerterritories,comptTerritorys)
+
+    console.log(round.id);
+    
     
 }
+
+// console.log(await computerROund("6a8c3e62cd25b65fa026f162"));
