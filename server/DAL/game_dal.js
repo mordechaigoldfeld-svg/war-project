@@ -8,7 +8,7 @@ const collection = warDb.collection('games')
 async function insertNewGame(game){
 
     const res = await collection.insertOne(game)
-    return {_id:res.insertedId,...game}
+    return {id:res.insertedId,...game}
 
 }
 
