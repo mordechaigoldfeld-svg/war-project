@@ -2,7 +2,7 @@ import { log } from "node:console";
 import game_dal from "../DAL/game_dal.js";
 import  map_dal from "../DAL/map_dal.js";
 import { createError } from "../UTILS/validator.js";
-import { attackHandller } from "../UTILS/game_logic.js";
+import { attackHandller,computerTurn } from "../UTILS/game_logic.js";
 import { type } from "node:os";
 
 
@@ -350,5 +350,17 @@ export async function endTurn(gameId) {
     
     return updatedGame
 
+    
+}
+
+
+
+export async function computerROund(gameId) {
+
+    const current = await currentGame(gameId)
+
+    const playerterritorie = current.territories.find((t)=>{return t.owner === "player"})
+
+    const comptTerritory = current.territories.find((t)=>{return t.owner === "computer"})
     
 }
